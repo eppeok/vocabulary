@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Vocabulary Builder – KidsFunLearnClub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%22 height=%2732%22 rx=%277%22 fill=%27%2306090f%27/%3E%3Crect x=%271%22 y=%271%22 width=%2230%22 height=%2230%22 rx=%226%22 fill=%27none%27 stroke=%27%231a2840%27 stroke-width=%271%27/%3E%3Ctext x=%2216%22 y=%2224%22 font-family=%27system-ui%27 font-size=%2721%22 font-weight=%27900%27 text-anchor='middle' fill=%27%233b82f6%27%3EE%3C/text%3E%3C/svg%3E"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#06090f;color:#e2e8f0;font-family:system-ui,sans-serif;min-height:100vh}
+header{background:#0d1117;border-bottom:1px solid #1a2840;padding:14px 20px;display:flex;align-items:center;gap:12px}
+header h1{font-size:1.2rem;font-weight:800;background:linear-gradient(135deg,#a78bfa,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.back{color:#64748b;text-decoration:none;font-size:.85rem}.back:hover{color:#94a3b8}
+main{max-width:700px;margin:0 auto;padding:24px 16px}
+
+.tabs{display:flex;gap:6px;margin-bottom:24px;flex-wrap:wrap}
+.tab{background:#0d1117;border:1px solid #1a2840;border-radius:10px;color:#64748b;cursor:pointer;font-size:.85rem;font-weight:700;padding:8px 18px;transition:all .2s}
+.tab.active{background:#2d1b69;border-color:#a78bfa;color:#c4b5fd}
+
+.scorebar{display:flex;gap:20px;background:#0d1117;border:1px solid #1a2840;border-radius:12px;padding:12px 20px;margin-bottom:20px;flex-wrap:wrap}
+.stat .val{font-size:1.3rem;font-weight:800;color:#a78bfa}
+.stat .lbl{font-size:.7rem;color:#64748b;text-transform:uppercase;letter-spacing:.05em}
+
+/* word card */
+.word-card{background:#0d1117;border:1px solid #1a2840;border-radius:20px;padding:28px 24px;text-align:center;margin-bottom:20px;position:relative;overflow:hidden}
+.word-card::before{content:'';position:absolute;top:-40px;right:-40px;width:140px;height:140px;background:radial-gradient(circle,#a78bfa22,transparent 70%);pointer-events:none}
+.word-badge{display:inline-block;background:#2d1b69;border:1px solid #a78bfa33;border-radius:20px;color:#c4b5fd;font-size:.72rem;font-weight:700;letter-spacing:.1em;padding:4px 14px;text-transform:uppercase;margin-bottom:16px}
+.the-word{font-size:2.4rem;font-weight:900;color:#f1f5f9;letter-spacing:-1px;margin-bottom:8px}
+.word-part{font-size:.85rem;color:#a78bfa;font-style:italic;margin-bottom:16px}
+.word-def{font-size:1rem;color:#cbd5e1;line-height:1.6;margin-bottom:16px;max-width:500px;margin-left:auto;margin-right:auto}
+.word-ex{background:#111827;border-left:3px solid #a78bfa;border-radius:0 8px 8px 0;color:#94a3b8;font-size:.88rem;font-style:italic;line-height:1.5;padding:10px 14px;text-align:left;margin-bottom:16px}
+.word-ex strong{color:#c4b5fd;font-style:normal}
+
+.nav-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{border:none;border-radius:10px;color:#fff;cursor:pointer;font-size:.9rem;font-weight:700;padding:10px 22px}
+.btn-prev{background:#1e293b;color:#94a3b8}
+.btn-prev:hover{background:#334155}
+.btn-next{background:linear-gradient(135deg,#a78bfa,#7c3aed)}
+.btn-next:hover{opacity:.9}
+.btn-quiz{background:linear-gradient(135deg,#ec4899,#be185d)}
+.btn-quiz:hover{opacity:.9}
+.btn-know{background:linear-gradient(135deg,#22c55e,#16a34a)}
+
+.progress-bar{background:#1a2840;border-radius:99px;height:6px;margin-bottom:20px;overflow:hidden}
+.progress-fill{background:linear-gradient(90deg,#a78bfa,#ec4899);border-radius:99px;height:100%;transition:width .3s}
+
+/* quiz */
+.quiz-q{background:#0d1117;border:1px solid #1a2840;border-radius:16px;padding:20px;margin-bottom:16px}
+.quiz-word{font-size:1.8rem;font-weight:900;color:#f1f5f9;margin-bottom:8px;text-align:center}
+.quiz-instruction{font-size:.8rem;color:#64748b;text-align:center;margin-bottom:16px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:#111827;border:1px solid #1a2840;border-radius:10px;color:#cbd5e1;cursor:pointer;font-size:.88rem;line-height:1.4;padding:12px 14px;text-align:left;transition:all .2s}
+.opt:hover{border-color:#a78bfa;color:#f1f5f9}
+.opt.correct{background:#14532d;border-color:#22c55e;color:#86efac}
+.opt.wrong{background:#450a0a;border-color:#ef4444;color:#fca5a5}
+.opt.reveal{background:#1e3a5f;border-color:#3b82f6;color:#93c5fd}
+
+/* known list */
+.known-list{list-style:none}
+.known-item{background:#0d1117;border:1px solid #1a2840;border-radius:10px;display:flex;align-items:center;gap:12px;margin-bottom:8px;padding:12px 14px}
+.known-item .kw{font-weight:700;color:#f1f5f9;font-size:.95rem}
+.known-item .kd{font-size:.8rem;color:#64748b;flex:1}
+.badge-known{background:#14532d;border-radius:6px;color:#86efac;font-size:.7rem;font-weight:700;padding:2px 8px}
+
+.screen{display:none}.screen.active{display:block}
+.empty-state{color:#64748b;font-size:.9rem;text-align:center;padding:40px}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="https://eppeok.github.io">← Hub</a>
+  <h1>📖 Vocabulary Builder</h1>
+</header>
+<main>
+  <div class="scorebar">
+    <div class="stat"><div class="val" id="sc-learned">0</div><div class="lbl">Learned</div></div>
+    <div class="stat"><div class="val" id="sc-quiz">0</div><div class="lbl">Quiz score</div></div>
+    <div class="stat"><div class="val" id="sc-streak">0</div><div class="lbl">Streak 🔥</div></div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('learn')">📚 Learn</div>
+    <div class="tab" onclick="switchTab('quiz')">🧠 Quiz</div>
+    <div class="tab" onclick="switchTab('known')">⭐ My Words</div>
+  </div>
+
+  <!-- LEARN -->
+  <div class="screen active" id="tab-learn">
+    <div class="progress-bar"><div class="progress-fill" id="learn-progress" style="width:0%"></div></div>
+    <div class="word-card" id="word-card">
+      <!-- filled by JS -->
+    </div>
+    <div class="nav-btns">
+      <button class="btn btn-prev" onclick="prevWord()">← Prev</button>
+      <button class="btn btn-know" onclick="markKnown()">⭐ I know this!</button>
+      <button class="btn btn-next" onclick="nextWord()">Next →</button>
+    </div>
+    <p style="text-align:center;color:#64748b;font-size:.75rem;margin-top:12px">Use ← → arrow keys too</p>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="screen" id="tab-quiz">
+    <div class="quiz-q" id="quiz-box"><!-- filled by JS --></div>
+    <button class="btn btn-quiz" onclick="newQuiz()" style="display:block;margin:0 auto">New Question 🔀</button>
+  </div>
+
+  <!-- KNOWN -->
+  <div class="screen" id="tab-known">
+    <div id="known-container"></div>
+  </div>
+</main>
+
+<script>
+const WORDS=[
+  {w:'Abundant',p:'adjective',d:'More than enough; plentiful.',e:'The garden had an <strong>abundant</strong> supply of fresh vegetables.'},
+  {w:'Benevolent',p:'adjective',d:'Kind and generous; wishing good for others.',e:'The <strong>benevolent</strong> teacher always helped students after class.'},
+  {w:'Cautious',p:'adjective',d:'Being careful to avoid danger or mistakes.',e:'She was <strong>cautious</strong> when crossing the busy road.'},
+  {w:'Diligent',p:'adjective',d:'Working hard and steadily; careful and thorough.',e:'A <strong>diligent</strong> student always completes their homework on time.'},
+  {w:'Eloquent',p:'adjective',d:'Able to speak or write clearly and persuasively.',e:'The <strong>eloquent</strong> speaker held the audience\'s attention throughout.'},
+  {w:'Ferocious',p:'adjective',d:'Very fierce or violent; savage.',e:'The <strong>ferocious</strong> lion let out a thunderous roar.'},
+  {w:'Gregarious',p:'adjective',d:'Enjoying the company of others; sociable.',e:'My <strong>gregarious</strong> friend makes new friends everywhere she goes.'},
+  {w:'Harmonious',p:'adjective',d:'Forming a pleasing or consistent whole; peaceful.',e:'The class had a <strong>harmonious</strong> atmosphere where everyone got along.'},
+  {w:'Immense',p:'adjective',d:'Extremely large; huge.',e:'The <strong>immense</strong> blue whale is the largest animal on Earth.'},
+  {w:'Jubilant',p:'adjective',d:'Feeling or expressing great happiness.',e:'The team was <strong>jubilant</strong> after winning the championship.'},
+  {w:'Keen',p:'adjective',d:'Eager; very interested or enthusiastic.',e:'She was <strong>keen</strong> to learn everything about space exploration.'},
+  {w:'Luminous',p:'adjective',d:'Giving off light; bright and shining.',e:'The <strong>luminous</strong> stars lit up the night sky.'},
+  {w:'Meticulous',p:'adjective',d:'Very careful and precise; paying great attention to detail.',e:'The <strong>meticulous</strong> scientist recorded every measurement carefully.'},
+  {w:'Nocturnal',p:'adjective',d:'Active at night; relating to the night.',e:'Owls are <strong>nocturnal</strong> creatures — they hunt in the dark.'},
+  {w:'Optimistic',p:'adjective',d:'Hopeful and confident about the future.',e:'Even in tough times, she stayed <strong>optimistic</strong> and cheerful.'},
+  {w:'Peculiar',p:'adjective',d:'Strange or unusual; odd.',e:'There was a <strong>peculiar</strong> smell coming from the science lab.'},
+  {w:'Resilient',p:'adjective',d:'Able to recover quickly from difficulties.',e:'Plants are surprisingly <strong>resilient</strong> — they grow back after storms.'},
+  {w:'Serene',p:'adjective',d:'Calm, peaceful, and untroubled.',e:'The lake looked <strong>serene</strong> in the early morning mist.'},
+  {w:'Tenacious',p:'adjective',d:'Holding firmly to something; not giving up easily.',e:'The <strong>tenacious</strong> climber refused to quit until she reached the top.'},
+  {w:'Unique',p:'adjective',d:'Being the only one of its kind; unlike anything else.',e:'Every snowflake is completely <strong>unique</strong> — no two are the same.'},
+  {w:'Vibrant',p:'adjective',d:'Full of energy and life; bright and striking.',e:'The market was <strong>vibrant</strong> with colour, music and laughter.'},
+  {w:'Whimsical',p:'adjective',d:'Playfully odd or fanciful; imaginative.',e:'The <strong>whimsical</strong> illustrations made the story come alive.'},
+  {w:'Exquisite',p:'adjective',d:'Extremely beautiful and delicate.',e:'The jeweller crafted an <strong>exquisite</strong> gold necklace.'},
+  {w:'Yearning',p:'noun / verb',d:'A feeling of strong longing or desire.',e:'She felt a deep <strong>yearning</strong> to explore distant lands.'},
+  {w:'Zealous',p:'adjective',d:'Having great energy or enthusiasm for a cause.',e:'The <strong>zealous</strong> volunteer worked tirelessly to help others.'},
+];
+
+let idx=0, streak=0, quizRight=0, quizTotal=0;
+function getKnown(){try{return JSON.parse(localStorage.getItem('vocab_known')||'[]');}catch{return[];}}
+function saveKnown(k){try{localStorage.setItem('vocab_known',JSON.stringify(k));}catch{}}
+
+function updateStats(){
+  document.getElementById('sc-learned').textContent=getKnown().length;
+  document.getElementById('sc-streak').textContent=streak;
+  document.getElementById('sc-quiz').textContent=quizTotal?Math.round(quizRight/quizTotal*100)+'%':'—';
+}
+
+function renderWord(){
+  const w=WORDS[idx];
+  const known=getKnown().includes(w.w);
+  const card=document.getElementById('word-card');
+  card.innerHTML=`
+    <div class="word-badge">${idx+1} of ${WORDS.length}${known?' · ⭐ Known':''}</div>
+    <div class="the-word">${w.w}</div>
+    <div class="word-part">${w.p}</div>
+    <div class="word-def">${w.d}</div>
+    <div class="word-ex">${w.e}</div>
+  `;
+  document.getElementById('learn-progress').style.width=((idx+1)/WORDS.length*100)+'%';
+}
+function nextWord(){idx=(idx+1)%WORDS.length;renderWord();}
+function prevWord(){idx=(idx-1+WORDS.length)%WORDS.length;renderWord();}
+function markKnown(){
+  const known=getKnown();
+  const w=WORDS[idx].w;
+  if(!known.includes(w)){known.push(w);saveKnown(known);streak++;}
+  updateStats();renderWord();
+  setTimeout(nextWord,400);
+}
+
+function switchTab(name){
+  document.querySelectorAll('.tab').forEach((t,i)=>{
+    t.classList.toggle('active',['learn','quiz','known'][i]===name);
+  });
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  if(name==='quiz')newQuiz();
+  if(name==='known')renderKnown();
+}
+
+function newQuiz(){
+  const qIdx=Math.floor(Math.random()*WORDS.length);
+  const correct=WORDS[qIdx];
+  const others=WORDS.filter((_,i)=>i!==qIdx).sort(()=>Math.random()-.5).slice(0,3);
+  const opts=[correct,...others].sort(()=>Math.random()-.5);
+  const box=document.getElementById('quiz-box');
+  box.innerHTML=`
+    <div class="quiz-word">${correct.w}</div>
+    <div class="quiz-instruction">Pick the correct definition 👇</div>
+    <div class="options" id="opts"></div>
+    <div id="quiz-feedback" style="margin-top:12px;font-size:.88rem"></div>
+  `;
+  const optsDiv=document.getElementById('opts');
+  opts.forEach(o=>{
+    const btn=document.createElement('button');
+    btn.className='opt';
+    btn.textContent=o.d;
+    btn.onclick=()=>answerQuiz(btn,o.w===correct.w,correct.d);
+    optsDiv.appendChild(btn);
+  });
+}
+function answerQuiz(btn,isRight,correctDef){
+  document.querySelectorAll('.opt').forEach(b=>{b.onclick=null;});
+  quizTotal++;
+  if(isRight){
+    btn.classList.add('correct');
+    quizRight++;streak++;
+    document.getElementById('quiz-feedback').innerHTML='<span style="color:#34d399;font-weight:700">✅ Correct! Well done!</span>';
+  } else {
+    btn.classList.add('wrong');streak=0;
+    document.querySelectorAll('.opt').forEach(b=>{if(b.textContent===correctDef)b.classList.add('reveal');});
+    document.getElementById('quiz-feedback').innerHTML='<span style="color:#f87171">❌ Not quite — the correct answer is highlighted in blue.</span>';
+  }
+  updateStats();
+  setTimeout(newQuiz,2000);
+}
+
+function renderKnown(){
+  const known=getKnown();
+  const container=document.getElementById('known-container');
+  if(!known.length){container.innerHTML='<div class="empty-state">No words learned yet!<br>Go to Learn tab and tap ⭐</div>';return;}
+  const words=WORDS.filter(w=>known.includes(w.w));
+  container.innerHTML='<ul class="known-list">'+words.map(w=>`
+    <li class="known-item">
+      <div>
+        <div class="kw">${w.w}</div>
+        <div class="kd">${w.d}</div>
+      </div>
+      <span class="badge-known">Known</span>
+    </li>`).join('')+'</ul>';
+}
+
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('tab-learn').classList.contains('active')){
+    if(e.key==='ArrowRight')nextWord();
+    if(e.key==='ArrowLeft')prevWord();
+  }
+});
+
+renderWord();updateStats();
+</script>
+</body>
+</html>
